@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --bg-base: #F6F8FC;
+  --surface: #FFFFFF;
+  --surface-soft: #F1F5F9;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-light: #64748B;
+  --primary: #4F46E5;
+  --primary-soft: #EEF2FF;
+  --teal: #0D9488;
+  --teal-soft: #F0FDFA;
+  --amber: #D97706;
+  --amber-soft: #FFFBEB;
+  --rose: #E11D48;
+  --rose-soft: #FFF1F2;
+  --border: rgba(203, 213, 225, 0.7);
+  --shadow-card: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 16px 32px -10px rgba(79, 70, 229, 0.14);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
+
+/* Language Toggle Visibility (default: zh) */
+.ja {
+  display: none !important;
+}
+html.lang-ja .zh {
+  display: none !important;
+}
+html.lang-ja .ja {
+  display: inline !important;
+}
+
+/* Slidev Canvas Styling */
+.slidev-layout {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.08) 0px, transparent 45%),
+    radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.07) 0px, transparent 50%);
+  color: var(--text-main);
+  padding: 28px 40px !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+html.lang-ja .slidev-layout {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.slide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 32px 42px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Progress Bar */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(203, 213, 225, 0.4);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating Language Toggle */
+.lang-toggle-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 14px;
+  z-index: 60;
+  background: rgba(238, 242, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--primary);
+  border: 1px solid rgba(79, 70, 229, 0.25);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  transition: all 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* Typography & Badges */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.slide-title {
+  font-size: 2rem !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  color: var(--text-main) !important;
+  margin: 0 0 20px 0 !important;
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  font-size: 2.75rem !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #0F172A 0%, #3730A3 60%, #0D9488 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 !important;
+}
+
+/* Layouts */
+.split-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.split-equal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* Cards */
+.card {
+  background: #FAFBFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-white {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.card-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 6px 0 0 0 !important;
+}
+
+/* Step List */
+.step-list {
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 2px 0 0 0 !important;
+  padding: 0 !important;
+}
+
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.45;
+  background: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  margin: 0 !important;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Risk / Concern Cards */
+.concern-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.concern-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--rose);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.concern-item.amber {
+  border-left-color: var(--amber);
+}
+
+.concern-item.indigo {
+  border-left-color: var(--primary);
+}
+
+.concern-item h4 {
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  color: var(--text-main) !important;
+  margin: 0 !important;
+}
+
+/* Paradigm Timeline */
+.stage-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.stage-card.highlight {
+  background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 100%);
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: var(--shadow-float);
+}
+
+.stage-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  width: fit-content;
+  display: inline-block;
+}
+
+.stage-title {
+  font-size: 1.02rem !important;
+  font-weight: 800 !important;
+  margin: 10px 0 4px 0 !important;
+  line-height: 1.35 !important;
+}
+
+.stage-en {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-light);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Slide 2 Image Frame */
+.photo-frame {
+  flex: 1;
+  min-height: 0;
+  height: 365px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Illustration Containers */
+.illus-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%);
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(199, 210, 254, 0.5);
+}
+
+.illus-box svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
