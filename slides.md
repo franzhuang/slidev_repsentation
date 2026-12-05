@@ -2,7 +2,7 @@
 theme: default
 title: 高雄律師關於AI的實務觀察 / 高雄の弁護士によるAIの実務観察
 colorSchema: light
-transition: fade-out
+transition: crisp-fade
 mdc: true
 ---
 
