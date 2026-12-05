@@ -109,6 +109,19 @@ html.lang-ja .slidev-layout {
   color: #FFFFFF;
 }
 
+.slide-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slide-meta {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
 /* Typography & Badges */
 .eyebrow {
   display: inline-flex;
@@ -126,7 +139,19 @@ html.lang-ja .slidev-layout {
   margin-bottom: 12px;
 }
 
-.slide-title {
+.eyebrow-teal {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.eyebrow-rose {
+  color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.slide-title,
+.slide-card > h2,
+.slide-card .split-2 h2 {
   font-size: 2rem !important;
   font-weight: 900 !important;
   line-height: 1.25 !important;
@@ -135,7 +160,8 @@ html.lang-ja .slidev-layout {
   letter-spacing: -0.02em;
 }
 
-.hero-title {
+.hero-title,
+.is-hero h1 {
   font-size: 2.75rem !important;
   font-weight: 900 !important;
   line-height: 1.25 !important;
@@ -310,6 +336,25 @@ html.lang-ja .slidev-layout {
   display: inline-block;
 }
 
+.stage-badge-teal {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.stage-badge-highlight {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.icon-pill {
+  border-radius: 14px;
+  padding: 16px;
+  width: fit-content;
+}
+.icon-pill-primary { background: #EEF2FF; }
+.icon-pill-teal { background: #F0FDFA; }
+.icon-pill-amber { background: #FEF3C7; }
+
 .stage-title {
   font-size: 1.02rem !important;
   font-weight: 800 !important;
@@ -356,6 +401,19 @@ html.lang-ja .slidev-layout {
   border-radius: 18px;
   padding: 18px;
   border: 1px solid rgba(199, 210, 254, 0.5);
+}
+
+.illus-amber {
+  background: linear-gradient(135deg, #FFFBEB 0%, #EEF2FF 100%);
+}
+
+.illus-rose {
+  background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+  border-color: rgba(251, 113, 133, 0.3);
+}
+
+.illus-teal {
+  background: linear-gradient(135deg, #F0FDFA 0%, #EEF2FF 100%);
 }
 
 .illus-box svg {
